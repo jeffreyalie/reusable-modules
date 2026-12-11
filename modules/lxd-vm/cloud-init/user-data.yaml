@@ -8,19 +8,6 @@ fqdn: ${vm_hostname}.local
 manage_etc_hosts: true
 
 # ---------------------------------------------------------------
-# Network – DHCP on primary interface (enp5s0 for LXD Ubuntu VMs)
-# cloud-init writes a netplan config and applies it on first boot.
-# ---------------------------------------------------------------
-network:
-  version: 2
-  ethernets:
-    enp5s0:
-      dhcp4: true
-      dhcp6: false
-      dhcp4-overrides:
-        route-metric: 100
-
-# ---------------------------------------------------------------
 # Users – ansible user with SSH key, no password, passwordless sudo
 # ---------------------------------------------------------------
 users:

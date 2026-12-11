@@ -30,6 +30,24 @@ variable "environment" {
   description = "Passed from GHA input TFVAR_environment (e.g. dev, staging, prod) amd Combined in locals to form vm name"
 }
 
+variable "static_ip" {
+  description = "Static IPv4 in CIDR form (e.g. 192.168.1.50/24). Leave null for DHCP."
+  type        = string
+  default     = null
+}
+
+variable "gateway" {
+  description = "Default gateway. Required when static_ip is set."
+  type        = string
+  default     = null
+}
+
+variable "nameservers" {
+  description = "DNS servers used when static_ip is set."
+  type        = list(string)
+  default     = ["1.1.1.1", "8.8.8.8"]
+}
+
 variable "image" {
   type    = string
   default = ""
